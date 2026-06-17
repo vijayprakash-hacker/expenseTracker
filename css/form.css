@@ -1,0 +1,200 @@
+/* =========================================================
+   STUDENT 2 — Transaction Form Module
+   File: css/form.css
+   Responsibilities:
+     - Form card layout
+     - Form group, label, and control styles
+     - Select dropdown arrow styling
+     - Amount input with ₹ prefix
+     - Custom date picker (display + hidden input + clear button)
+     - Form error message
+     - Section title shared style
+     - Responsive form layout
+   ========================================================= */
+
+/* ----------------------------------------------------------
+   1. SECTION TITLES (shared by form & list cards)
+   ---------------------------------------------------------- */
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+
+.section-sub {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: 20px;
+}
+
+/* ----------------------------------------------------------
+   2. FORM LAYOUT
+   ---------------------------------------------------------- */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+/* ----------------------------------------------------------
+   3. FORM CONTROLS
+   ---------------------------------------------------------- */
+.form-control {
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgba(92,61,46,.12);
+  background: var(--color-surface);
+}
+
+.form-control.error {
+  border-color: var(--color-expense);
+}
+
+/* ----------------------------------------------------------
+   4. SELECT DROPDOWN ARROW
+   ---------------------------------------------------------- */
+select.form-control {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239e8f82' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+input[type="date"].form-control {
+  -webkit-appearance: none;
+  appearance: none;
+  color-scheme: light;
+}
+
+/* ----------------------------------------------------------
+   5. AMOUNT INPUT WITH ₹ PREFIX
+   ---------------------------------------------------------- */
+.amount-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.amount-prefix {
+  position: absolute;
+  left: 12px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  pointer-events: none;
+  font-family: var(--font-serif);
+}
+
+.amount-input {
+  padding-left: 28px;
+}
+
+.amount-input::-webkit-inner-spin-button,
+.amount-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+/* ----------------------------------------------------------
+   6. CUSTOM DATE PICKER
+   ---------------------------------------------------------- */
+.date-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.date-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.date-display-input {
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+  cursor: pointer;
+  caret-color: transparent;
+}
+
+.date-display-input:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgba(92,61,46,.12);
+  background: var(--color-surface);
+}
+
+.date-hidden-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.date-clear-btn {
+  position: absolute;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: var(--color-border);
+  border-radius: 50%;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0;
+  transition: background var(--transition), color var(--transition);
+  z-index: 1;
+}
+
+.date-clear-btn:hover {
+  background: var(--color-expense-bg);
+  color: var(--color-expense);
+}
+
+/* ----------------------------------------------------------
+   7. FORM ERROR MESSAGE
+   ---------------------------------------------------------- */
+.form-error {
+  font-size: 13px;
+  color: var(--color-expense);
+  min-height: 20px;
+  margin-bottom: 4px;
+}
+
+/* ----------------------------------------------------------
+   8. RESPONSIVE — Form
+   ---------------------------------------------------------- */
+@media (max-width: 640px) {
+  .form-row { grid-template-columns: 1fr; }
+}

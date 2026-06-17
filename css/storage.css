@@ -1,0 +1,57 @@
+/* =========================================================
+   STUDENT 6 — Data Management Module
+   File: css/storage.css
+   Responsibilities:
+     - Toast notification container & individual toasts
+     - Success / error toast variants
+     - Toast entrance & exit animations
+     - Import label / file input UI support
+   ========================================================= */
+
+/* ----------------------------------------------------------
+   1. TOAST CONTAINER
+   Fixed bottom-right, stacks multiple toasts vertically
+   ---------------------------------------------------------- */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+}
+
+/* ----------------------------------------------------------
+   2. INDIVIDUAL TOAST
+   ---------------------------------------------------------- */
+.toast {
+  background: var(--color-text-primary);
+  color: #fff;
+  padding: 13px 18px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toastIn 0.22s ease;
+  max-width: 320px;
+}
+
+/* Coloured left border indicates success or error */
+.toast.success { border-left: 4px solid #22c55e; }
+.toast.error   { border-left: 4px solid #ef4444; }
+
+/* ----------------------------------------------------------
+   3. TOAST ANIMATIONS
+   ---------------------------------------------------------- */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(10px); }
+}

@@ -1,0 +1,259 @@
+/* =========================================================
+   global.css
+   Shared Styles & Design System
+   ========================================================= */
+
+/* ----------------------------------------------------------
+   ROOT VARIABLES
+   ---------------------------------------------------------- */
+:root {
+  --color-bg: #f5f2ee;
+  --color-surface: #ffffff;
+  --color-border: #e8e2d9;
+  --color-border-light: #f0ece6;
+
+  --color-text-primary: #1c1714;
+  --color-text-secondary: #6b5e52;
+  --color-text-muted: #9e8f82;
+
+  --color-brand: #5c3d2e;
+  --color-brand-light: #7a5040;
+  --color-brand-subtle: #f0e8e0;
+
+  --color-income: #166534;
+  --color-income-bg: #dcfce7;
+  --color-income-border: #bbf7d0;
+
+  --color-expense: #991b1b;
+  --color-expense-bg: #fee2e2;
+  --color-expense-border: #fecaca;
+
+  --color-balance-bg: #5c3d2e;
+  --color-balance-text: #ffffff;
+  --color-balance-muted: rgba(255, 255, 255, 0.7);
+
+  --shadow-sm: 0 1px 3px rgba(92,61,46,.06),
+               0 1px 2px rgba(92,61,46,.04);
+
+  --shadow-md: 0 4px 12px rgba(92,61,46,.10),
+               0 2px 4px rgba(92,61,46,.06);
+
+  --shadow-lg: 0 10px 30px rgba(92,61,46,.12),
+               0 4px 8px rgba(92,61,46,.06);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --transition: 0.18s ease;
+
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+}
+
+/* ----------------------------------------------------------
+   RESET
+   ---------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* ----------------------------------------------------------
+   MAIN LAYOUT
+   ---------------------------------------------------------- */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+  align-items: start;
+}
+
+.content-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ----------------------------------------------------------
+   SHARED CARD
+   ---------------------------------------------------------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
+}
+
+/* ----------------------------------------------------------
+   BUTTONS
+   ---------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform 0.1s ease;
+
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--color-brand);
+  color: #fff;
+  border-color: var(--color-brand);
+}
+
+.btn-primary:hover {
+  background: var(--color-brand-light);
+  border-color: var(--color-brand-light);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+}
+
+.btn-outline:hover {
+  background: var(--color-brand-subtle);
+  color: var(--color-brand);
+  border-color: var(--color-brand-subtle);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-muted);
+  padding: 6px;
+}
+
+.btn-ghost:hover {
+  background: var(--color-expense-bg);
+  color: var(--color-expense);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE
+   ---------------------------------------------------------- */
+@media (max-width: 900px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-card {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 24px 16px 40px;
+  }
+
+  .header-inner {
+    padding: 12px 16px;
+  }
+
+  .page-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .period-tabs {
+    justify-content: stretch;
+  }
+
+  .period-tab {
+    flex: 1;
+    text-align: center;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .card-amount {
+    font-size: 22px;
+  }
+
+  .export-buttons {
+    gap: 0;
+  }
+
+  .btn-group .btn,
+  .btn-group-item {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
